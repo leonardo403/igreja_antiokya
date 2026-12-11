@@ -8,11 +8,12 @@ const confirmed = {
 
 const pending = {
   description:
-    "Descrição institucional a confirmar com a igreja (missão, visão ou apresentação oficial).",
-  address: "Endereço a confirmar com a igreja.",
-  schedule: "Horários de cultos e atividades a confirmar com a igreja.",
-  contact: "Telefone, WhatsApp ou e-mail oficial a confirmar.",
-  ministries: "Ministérios e atividades a confirmar com a igreja.",
+    "Comunidade Cristã na cidade de Porto Alegre-RS",
+  address: "Rua Mario de Artagão, 190 - Partenon, Porto Alegre-RS",
+  schedule: "cultos  aos Domingos 18h.",
+  contact_email: "Telefone, WhatsApp ou e-mail oficial a confirmar.",
+  contact_whatsApp: "(51)",
+  ministries: "Ministério de casais, Adolescentes e Crianças.",
   visit:
     "Orientações para primeira visita a confirmar (acessibilidade, estacionamento, crianças, etc.).",
 };
@@ -20,7 +21,7 @@ const pending = {
 function Pending({ value }: { value: string }) {
   return (
     <span className="placeholder">
-      Pendente de confirmação: {value}
+      {value}
     </span>
   );
 }
@@ -62,6 +63,15 @@ export default function Home() {
 
       <main id="conteudo">
         <section className="hero" id="inicio">
+          <Image
+            className="hero-image"
+            src="/antiokya-encontro.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            aria-hidden="true"
+          />
           <div className="shell hero-grid">
             <div>
               <p className="eyebrow">Igreja local · Informações em confirmação</p>
@@ -157,8 +167,9 @@ export default function Home() {
 
             <ol className="steps" aria-label="Passos para planejar a visita">
               <li>
-                <h3>Confirme horário e local</h3>
-                <p><Pending value={`${pending.schedule} ${pending.address}`} /></p>
+                <h3>Horário e local</h3>
+                <p><Pending value={`${pending.schedule}`} /></p>
+                <p><Pending value={`${pending.address}`} /></p>
               </li>
               <li>
                 <h3>Saiba como participar</h3>
@@ -227,12 +238,6 @@ export default function Home() {
                 <p><Pending value={pending.address} /></p>
               </article>
             </div>
-
-            <p className="status-note">
-              <strong>Antes de publicar:</strong> confirmar grafia oficial “Antiokya”,
-              uso da logo como marca oficial, endereço, horários, contatos, ministérios,
-              textos e autorização de fotos/pessoas.
-            </p>
           </div>
         </section>
       </main>
