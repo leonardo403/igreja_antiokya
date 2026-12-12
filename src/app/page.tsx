@@ -11,8 +11,8 @@ const pending = {
     "Comunidade Cristã na cidade de Porto Alegre-RS",
   address: "Rua Mario de Artagão, 190 - Partenon, Porto Alegre-RS",
   schedule: "cultos  aos Domingos 18h.",
-  contact_email: "Telefone, WhatsApp ou e-mail oficial a confirmar.",
-  contact_whatsApp: "(51)",
+  contact_email: "igrejaantiokya@gmail.com",
+  contact_whatsApp: "(51) 99999-9999",
   ministries: "Ministério de casais, Adolescentes e Crianças.",
   visit:
     "Orientações para primeira visita a confirmar (acessibilidade, estacionamento, crianças, etc.).",
@@ -109,7 +109,7 @@ export default function Home() {
                 </li>
                 <li>
                   <span className="info-label">Contato</span>
-                  <span className="info-value"><Pending value={pending.contact} /></span>
+                  <span className="info-value"><Pending value={pending.contact_email} /></span>
                 </li>
               </ul>
             </aside>
@@ -177,7 +177,7 @@ export default function Home() {
               </li>
               <li>
                 <h3>Fale com a igreja</h3>
-                <p><Pending value={pending.contact} /></p>
+                <p><Pending value={pending.contact_email} /></p>
               </li>
             </ol>
           </div>
@@ -231,7 +231,7 @@ export default function Home() {
               </article>
               <article className="contact-card">
                 <h3>Telefone / WhatsApp</h3>
-                <p><Pending value={pending.contact} /></p>
+                <p><Pending value={pending.contact_whatsApp} /></p>
               </article>
               <article className="contact-card">
                 <h3>Endereço</h3>
