@@ -53,8 +53,9 @@ export default function Home() {
           <nav aria-label="Navegação principal">
             <ul className="nav">
               <li><a href="#sobre">Sobre</a></li>
-              <li><a href="#visite">Primeira visita</a></li>
+              <li><a href="#somos-cremos-fazemos">Somos, cremos e fazemos</a></li>
               <li><a href="#atividades">Atividades</a></li>
+              <li><a href="#novidades">Novidades</a></li>
               <li><a href="#contato">Contato</a></li>
             </ul>
           </nav>
@@ -65,7 +66,7 @@ export default function Home() {
         <section className="hero" id="inicio">
           <Image
             className="hero-image"
-            src="/antiokya-encontro.jpg"
+            src="/image/Imagem_Culto_Sal_Terra.avif"
             alt=""
             fill
             preload
@@ -74,16 +75,15 @@ export default function Home() {
           />
           <div className="shell hero-grid">
             <div>
-              <p className="eyebrow">Igreja local · Informações em confirmação</p>
-              <h1>Um lugar para conhecer a {confirmed.name}.</h1>
+              <h1>{confirmed.name}</h1>
               <p className="lead">
                 Este site está sendo preparado para ajudar você a conhecer a comunidade,
                 planejar sua visita e encontrar os canais oficiais da igreja. Os dados
                 abaixo só serão publicados como oficiais após confirmação.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#visite">
-                  Planejar visita
+                <a className="button button-primary" href="#somos-cremos-fazemos">
+                  Conheça a igreja
                 </a>
                 <a
                   className="button button-secondary"
@@ -134,52 +134,60 @@ export default function Home() {
                   <h3>Quem somos</h3>
                   <p><Pending value={pending.description} /></p>
                 </article>
-                <article className="detail-card">
-                  <h3>Como nos comunicamos</h3>
-                  <p>
-                    Canal público identificado até o momento:{" "}
-                    <a href={confirmed.instagramUrl} target="_blank" rel="noopener noreferrer">
-                      Instagram {confirmed.instagramHandle}
-                    </a>. Outros canais oficiais devem ser adicionados somente após confirmação.
-                  </p>
-                </article>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section visit-band" id="visite">
-          <div className="shell visit-grid">
+        <section className="section identity-section" id="somos-cremos-fazemos">
+          <div className="shell">
+            <p className="eyebrow">Identidade</p>
+            <h2>Somos, cremos e fazemos</h2>
+            <div className="belief-grid">
+              <article className="belief-card">
+                <h3>Somos</h3>
+                <p>
+                  Jesus usa a imagem do sal da terra ao falar de seus discípulos.
+                </p>
+                <p className="scripture-reference">Mateus 5:13</p>
+              </article>
+              <article className="belief-card">
+                <h3>Cremos</h3>
+                <p>
+                  A justiça de Deus é revelada pela fé; somos chamados a viver pela fé.
+                </p>
+                <p className="scripture-reference">Romanos 1:17</p>
+              </article>
+              <article className="belief-card">
+                <h3>Fazemos</h3>
+                <p>
+                  Somos criação de Deus em Cristo, preparados para praticar boas obras.
+                </p>
+                <p className="scripture-reference">Efésios 2:10</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section news-section" id="novidades">
+          <div className="shell section-grid">
             <div>
-              <p className="eyebrow">Primeira visita</p>
-              <h2>Chegar pela primeira vez deve ser simples.</h2>
-              <p className="section-intro">
-                Quando as informações forem confirmadas, esta seção vai orientar quem
-                deseja visitar a igreja com clareza: onde chegar, quando acontecerá,
-                com quem falar e o que esperar.
-              </p>
-              <p className="status-note">
-                <strong>Nota de conteúdo:</strong> endereço, horários, acessibilidade,
-                estacionamento e orientação para famílias/crianças não foram publicados
-                como oficiais porque ainda precisam de confirmação.
-              </p>
+              <p className="eyebrow">Novidades</p>
+              <h2>Acompanhe as publicações da igreja.</h2>
             </div>
 
-            <ol className="steps" aria-label="Passos para planejar a visita">
-              <li>
-                <h3>Horário e local</h3>
-                <p><Pending value={`${pending.schedule}`} /></p>
-                <p><Pending value={`${pending.address}`} /></p>
-              </li>
-              <li>
-                <h3>Saiba como participar</h3>
-                <p><Pending value={pending.visit} /></p>
-              </li>
-              <li>
-                <h3>Fale com a igreja</h3>
-                <p><Pending value={pending.contact_email} /></p>
-              </li>
-            </ol>
+            <div className="news-callout">
+              <div>
+                <p className="news-channel">Instagram</p>
+                <p>
+                  As novidades e publicações da Igreja Antiokya estão no perfil{" "}
+                  {confirmed.instagramHandle}.
+                </p>
+              </div>
+              <a href={confirmed.instagramUrl} target="_blank" rel="noopener noreferrer">
+                Acompanhe no Instagram <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -248,11 +256,9 @@ export default function Home() {
             © 2026 {confirmed.name}. Conteúdo institucional sujeito
             à confirmação da igreja.
           </p>
-          <p>
-            <a href={confirmed.instagramUrl} target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
-          </p>
+          <a className="button button-secondary" href="#inicio">
+            Voltar ao topo <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
     </>
